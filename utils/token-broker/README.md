@@ -1,8 +1,15 @@
 # Access Token Broker
 
+> [!WARNING]
+> This sample token broker is for internal testing and development only. Do not expose it publicly, use it in production, or share a deployed instance across projects or teams.
+>
+> Vending GCP service account credentials from a public URL exposes the effective IAM permissions of the broker's service account and commonly triggers cloud security alerts. If other consumers use your instance, nothing stops them from granting its service account broader roles or `roles/iam.serviceAccountTokenCreator` on a highly privileged service account, regardless of intended token scoping.
+>
+> For production deployments, use the official CX Agent Studio (CXAS) web widget. When testing with `ces-messenger`, prefer `token-broker-url="MANAGED"` to use the built-in product token broker instead.
+
 ## Overview
 
-This repository contains a Google Cloud Function designed to return service account access tokens. It is intended to be used with the ces-messenger web component to allow unauthenticated users access CES agents.
+This directory contains a sample Google Cloud Function that returns service account access tokens (or signed JWTs) for internal testing with the ces-messenger web component. It is not recommended for public-facing or unauthenticated endpoints.
 
 ### Key Features
 
@@ -54,7 +61,7 @@ export TOKEN_TYPE="jwt"
 ./deploy.sh
 ```
 
-This script is idempotent. It can be run several times, to reach teh same result.
+This script is idempotent. It can be run several times, to reach teh same result. `script/deploy.sh` defaults to `--no-allow-unauthenticated` so the function requires authenticated callers; keep the deployment internal rather than exposing it publicly.
 
 **Configuring the ces-messenger widget**
 
