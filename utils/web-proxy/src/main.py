@@ -1,15 +1,15 @@
-"""Google Cloud Function acting as a web proxy for the CES API.
+"""Google Cloud Function acting as a web proxy for the CX Agent Studio (CXAS) API.
 
 This function serves as an HTTP-triggered endpoint that securely proxies requests
 from a client-side application (like the ces-messenger in text-only mode) to the
-Google Customer Engagement Suite (CES) API.
+Google CX Agent Studio (CXAS) API (ces.googleapis.com).
 
 It is designed for chat widgets that use the standard HTTPS request/response API
 for communication, as opposed to audio-enabled chats that use WebSockets.
 
 Key features:
 - **Request Proxying**: Forwards incoming GET and POST requests to the
-  appropriate CES API endpoint.
+  appropriate CXAS API endpoint.
 - **Authentication Handling**: If an incoming request lacks an 'Authorization'
   header, it generates a new OAuth2 access token using the function's service
   account credentials and adds it to the request before proxying.
@@ -44,7 +44,7 @@ CES_API_VERSION = "v1"
 ALLOW_LOCALHOST = os.getenv("ALLOW_LOCALHOST", "false").lower() in ("true", "1", "yes")
 ALLOWED_PROJECT_ID = os.getenv("PROJECT_ID")
 
-# Strict pattern for valid CES API resource paths (prevents path traversal / arbitrary endpoint access)
+# Strict pattern for valid CXAS API resource paths (prevents path traversal / arbitrary endpoint access)
 VALID_CES_PATH_RE = re.compile(
     r"^/projects/([a-z0-9-]+)/locations/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/(?:apps|agents)/[A-Za-z0-9._:/-]+$"
 )
@@ -201,7 +201,7 @@ def ces_agent_request(request):
     # Validate request path to prevent path traversal or proxying to unintended endpoints.
     path_match = VALID_CES_PATH_RE.match(request.path or "")
     if not path_match or ".." in (request.path or ""):
-        print_log("WARNING", f"Rejected invalid CES API path: {request.path}")
+        print_log("WARNING", f"Rejected invalid CXAS API path: {request.path}")
         return ({"error": "Invalid request path"}, 400, headers)
     if ALLOWED_PROJECT_ID and path_match.group(1) != ALLOWED_PROJECT_ID:
         print_log(
@@ -247,7 +247,7 @@ def ces_agent_request(request):
 
     downstream_url = f"https://{CES_API_DOMAIN}/{CES_API_VERSION}{request.path}"
 
-    print_log("DEBUG", f"Connecting to CES API: {downstream_url}")
+    print_log("DEBUG", f"Connecting to CXAS API: {downstream_url}")
 
     try:
         if request.method == "GET":
@@ -364,7 +364,7 @@ def refresh_token():
 
 
 def check_region(cf_region, agent_id):
-    """Compares the region of the Cloud Function with the region of the CES agent.
+    """Compares the region of the Cloud Function with the region of the CXAS agent.
 
     If the regions do not match, a warning is logged, as this can lead to
     increased latency. This function handles both specific regions (e.g.,
@@ -373,7 +373,7 @@ def check_region(cf_region, agent_id):
 
     Args:
         cf_region (str): The region of the Cloud Function.
-        agent_id (str): The full resource name of the CES agent, from which
+        agent_id (str): The full resource name of the CXAS agent, from which
                         the agent's region is extracted.
                         e.g., "projects/my-project/locations/us-east1/apps/my-app"
 

@@ -58,7 +58,7 @@ This option provides the most flexibility for custom authentication scenarios. Y
 This method uses Google's standard OAuth 2.0 flow to authenticate the end-user directly.
 
 *   **Use Case**: Best for internal applications or websites where your users are already authenticated with a Google identity (e.g., employees within your Google Workspace).
-*   **How it works**: When the chat widget is opened, the user will be prompted with a Google sign-in pop-up. After they authenticate, an access token is generated on their behalf, which is then used for API requests. This requires that the end-user's Google account has been granted the "Customer Engagement Suite Client" role (`roles/ces.client`) on the project where the agent is deployed.
+*   **How it works**: When the chat widget is opened, the user will be prompted with a Google sign-in pop-up. After they authenticate, an access token is generated on their behalf, which is then used for API requests. This requires that the end-user's Google account has been granted the "Gemini Enterprise for Customer Experience Client" role (`roles/ces.client`) on the project where the agent is deployed.
 *   **Implementation**: You must create an **OAuth 2.0 Client ID** in the Google Cloud Console for your web application. Follow the steps in the Google Cloud [Manage OAuth Clients](https://support.google.com/cloud/answer/15549257) documentation. Use the "Web Applications" application type.
 *   **Configuration**: Set the `oauth-client-id` attribute on the `<ces-messenger>` component.
     ```html

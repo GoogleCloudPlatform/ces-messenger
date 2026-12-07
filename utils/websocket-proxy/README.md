@@ -1,6 +1,6 @@
  # Websocket Proxy
 
-This repository contains a websocket proxy server written in Python. It proxies unauthenticated requests coming from the ces-messenger web widget, and adds an access token to authenticate the requests with the CES API. Its primary purpose is to handle authentication and bridge the connection, which is especially useful in environments where direct client-side authentication or connection to Google's services is complex.
+This repository contains a websocket proxy server written in Python. It proxies unauthenticated requests coming from the ces-messenger web widget, and adds an access token to authenticate the requests with the CX Agent Studio (CXAS) API (`ces.googleapis.com`). Its primary purpose is to handle authentication and bridge the connection, which is especially useful in environments where direct client-side authentication or connection to Google's services is complex.
 
 It is intended to be used for chat widgets that are configured with audio-enabled (`audio-input-mode` set to anything other than `"NONE"`), that use the Bidirectional Streaming API.
 
@@ -14,7 +14,7 @@ If you have configured your web widget in text-only mode, you need a web based p
  2.  **Inspects the initial configuration message** sent by the client.
  3.  **Handles authentication**:
      - If an `accessToken` is present in the config, it's used to connect to the upstream service.
-     - If not, it generates an access token, using the service account from the Cloud Run service running the proxy. This service account needs to have the Customer Engagement Suite Client role (`roles/ces.client`) on the project where the agent is deployed.
+     - If not, it generates an access token, using the service account from the Cloud Run service running the proxy. This service account needs to have the Gemini Enterprise for Customer Experience Client role (`roles/ces.client`) on the project where the agent is deployed.
  4.  **Determines upstream endpoint**: It parses the `session` string from the configuration to determine the correct Google Cloud websocket endpoint.
  5.  **Proxies messages**: It transparently forwards messages between the client and the Google backend in both directions.
  6.  **Handles disconnections**: It manages the lifecycle of both client and remote connections.

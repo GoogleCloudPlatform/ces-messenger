@@ -148,7 +148,7 @@ window.addEventListener('ces-messenger-loaded', () => {
 
 Registers a client-side function that can be called by the agent as a tool. The callback function will receive the tool arguments as an object.
 
-*Note: use the Integration section in your tool, in the CES console, to get a sample of this code with your tool identifiers already prefilled.*
+*Note: use the Integration section in your tool, in the CXAS console, to get a sample of this code with your tool identifiers already prefilled.*
 
 ```javascript
 window.addEventListener('ces-messenger-loaded', () => {

@@ -1417,7 +1417,7 @@ function getWebStreamEventListeners() {
             }
             logger.info({ message: '<audio>', event: 'audio received', payload: inMessage }, 'bot-message');
           } else if (message.type === 'TEXT') {
-            // Polysynth and ADK do not indicate when a transcript is final
+            // CXAS and ADK do not indicate when a transcript is final
             // if we receive a message coming from the BOT, we flush the transcript.
             if (receivedTranscript.value != null) flushTranscript();
 
