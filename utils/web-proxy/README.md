@@ -13,8 +13,8 @@ If you need an authentication proxy for audio enabled chats, use the [websocket 
 -   **CORS handling**: Includes built-in Cross-Origin Resource Sharing (CORS) handling for both preflight (`OPTIONS`) and main (`GET`) requests, restricted to allowlisted origins.
 -   **Dynamic CORS domains**: Reads the allowed domains from the `AUTHORIZED_ORIGINS` environment variable.
 -   **Handles authentication**:
-     - If an `Authorization` header is present in the request, it's used to connect to the CES API.
-     - If not, it generates an access token, using the service account from the Cloud Function running the proxy. This service account needs to have the Customer Engagement Suite Client role (`roles/ces.client`) on the project where the agent is deployed.
+     - If an `Authorization` header is present in the request, it's used to connect to the CX Agent Studio (CXAS) API (`ces.googleapis.com`).
+     - If not, it generates an access token, using the service account from the Cloud Function running the proxy. This service account needs to have the Gemini Enterprise for Customer Experience Client role (`roles/ces.client`) on the project where the agent is deployed.
 -   **Token caching**: Returns the latest refreshed token, if not older that `TOKEN_TTL` (env var) seconds to prevent token API quota errors.
 
 ---
@@ -34,7 +34,7 @@ This project includes a deployment script to simplify deploying the function. Th
 
 1. Create a service account that will be used for running the Cloud Function.
 
-2. Asuming the project where the web proxy is deployed is the same project that hosts the agent, grants the "Customer Engagement Suite Client" role on said project. If you plan to deploy the web proxy on a different project, you will need to grant this permission manually on that project. 
+2. Asuming the project where the web proxy is deployed is the same project that hosts the agent, grants the "Gemini Enterprise for Customer Experience Client" role (`roles/ces.client`) on said project. If you plan to deploy the web proxy on a different project, you will need to grant this permission manually on that project. 
 
 3. Deploys a Cloud FUnction that will serve as web proxy.
 

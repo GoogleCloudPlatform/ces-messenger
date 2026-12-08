@@ -1,8 +1,8 @@
-"""WebSocket proxy for the Google Customer Engagement Suite (CES) API.
+"""WebSocket proxy for the Google CX Agent Studio (CXAS) API.
 
 This script implements a WebSocket proxy server that securely forwards requests
 from a client-side application (like the ces-messenger web widget) to the
-Google CES Bidirectional Streaming API. It is designed for audio-enabled chat
+Google CXAS Bidirectional Streaming API (ces.googleapis.com). It is designed for audio-enabled chat
 widgets.
 
 Key features:
@@ -16,7 +16,7 @@ Key features:
   latency and avoid hitting token generation API quotas.
 - **Dynamic Upstream Endpoint**: Parses the `session` string from the client's
   initial message to determine the correct regional Google Cloud WebSocket
-  endpoint for both Playbooks and Next Gen Agents.
+  endpoint for both Playbooks and CXAS agents.
 - **Message Proxying**: Transparently forwards messages between the client and
   the Google backend in both directions.
 - **Connection Management**: Manages the lifecycle of both client and remote
@@ -286,7 +286,7 @@ async def handle_client(client_websocket):
                             else:
                                 url_template = PBL_ENDPOINT_TEMPLATE
                         else:
-                            # Next Gen Agents
+                            # CXAS agents
                             if env_suffix and os.getenv(
                                 "PS_ENDPOINT_TEMPLATE_" + env_suffix
                             ):

@@ -35,7 +35,7 @@ This project includes a deployment script to simplify deploying the function. Th
 
 1. Create a service account that will be used for running the Cloud Function.
 
-2. Asuming the project where the token broker is deployed is the same project that hosts the agent, grants the "Customer Engagement Suite Client" role on said project. If you plan to deploy the token broker on a different project, you will need to grant this permission manually on that project. 
+2. Asuming the project where the token broker is deployed is the same project that hosts the agent, grants the "Gemini Enterprise for Customer Experience Client" role (`roles/ces.client`) on said project. If you plan to deploy the token broker on a different project, you will need to grant this permission manually on that project. 
 
 3. Deploys a Cloud FUnction that will serve as token broker.
 

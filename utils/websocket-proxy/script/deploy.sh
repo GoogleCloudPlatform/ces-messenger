@@ -49,7 +49,7 @@ else
     echo "   - Creating Service Account '$WEBSOCKET_PROXY_SA_NAME'..."
     gcloud iam service-accounts create "$WEBSOCKET_PROXY_SA_NAME" \
         --project="$PROJECT_ID" \
-        --display-name="CES Websocket Proxy Service Account"
+        --display-name="CXAS Websocket Proxy Service Account"
 
     echo "   - Waiting for service account to be ready..."
     for i in {1..12}; do
