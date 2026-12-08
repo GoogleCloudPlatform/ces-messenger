@@ -1,28 +1,29 @@
 # Authentication
 
-All API requests made by the ces-messenger web widget to Google's backend services must be authenticated. This is accomplished using a short-lived OAuth 2.0 access token.
+> [!IMPORTANT]
+> Use the official CX Agent Studio (CXAS) web widget for production deployments. `ces-messenger` is intended for testing and development and should be kept internal. Do not expose the sample self-hosted token broker in `utils/token-broker` on a public URL.
 
-The identity associated with this token, whether it's an end-user or a service account, must have the "Customer Engagement Suite Client" role (`roles/ces.client`) on the project where the agent is deployed.
+All API requests made by the `ces-messenger` web component to Google's backend services must be authenticated with a short-lived token (a Google-managed chat token, an OAuth 2.0 access token, or a signed JWT).
 
-The ces-messenger web widget offers several methods for handling authentication. In most cases, a token broker is what you will need, but there are other options available to cover other requirements.
+For OAuth 2.0 access tokens and signed JWTs, the associated end-user or service account must have the "Customer Engagement Suite Client" role (`roles/ces.client`) on the project where the agent is deployed.
+
+Prefer the built-in managed token broker (`MANAGED`) or direct end-user OAuth authentication for internal testing.
 
 ## Authentication Options
 
-### 1. Token Broker (Recommended for public-facing Sites)
+### 1. Managed Token Broker (Preferred)
 
-This is the most flexible method for websites where end-users do not have their own Google identities or should not be prompted to sign in with Google.
+This option uses the Google-managed token broker built into the CXAS API (`:generateChatToken`), the same broker used by the official web widget.
 
-*   **Use Case**: Ideal for public-facing websites, support portals, or any application where you want to provide a seamless chat experience to unauthenticated visitors.
-*   **How it works**: This approach uses a secure backend service (the "token broker") that provides access tokens to the web component. The broker itself uses a GCP Service Account with the necessary permissions to generate these tokens. This allows your website visitors to interact with the agent without needing their own Google account.
-*   **Implementation**: We provide a [reference implementation](../utils/token-broker/README.md) for a token broker architecture using Google Cloud Functions. This setup  generates and returns them to the web widget at the start of a chat session.
-*   **Configuration**: Set the `token-broker-url` attribute on the `<ces-messenger>` component.
+*   **Use Case**: Testing web chat deployments without running your own token broker or minting GCP service account credentials in a custom endpoint.
+*   **How it works**: The widget requests a short-lived, session-scoped chat token directly from the CXAS `:generateChatToken` endpoint for the configured `deployment-id` and current session ID. Tokens are bound to the session ID and cannot be reused across sessions.
+*   **Configuration**: Set `token-broker-url="MANAGED"` on the `<ces-messenger>` component.
     ```html
     <ces-messenger
       ...
-      token-broker-url="https://your-token-broker-function-url.run.app"
+      token-broker-url="MANAGED"
     ></ces-messenger>
     ```
-*   **More Info**: For detailed setup instructions, see the [token broker documentation](../utils/token-broker/README.md).
 
 ---
 
@@ -84,3 +85,22 @@ window.addEventListener('ces-messenger-loaded', () => {
   cesm.setAccessToken('ya29.a0AQQ_BDQ4rxV-bBxjlNAKh...');
 });
 ```
+
+---
+
+### 5. Self-Hosted Token Broker (Internal Testing Only; Not Recommended Publicly)
+
+> [!WARNING]
+> Do not expose a self-hosted token broker on a public URL, use it in production, or share a single deployment across multiple projects or consumers. Exposing an HTTP endpoint that vends GCP service account credentials creates security risk (and commonly triggers cloud security alerts), even when the service account starts with minimal permissions. Callers who obtain a token inherit the effective permissions of the broker's service account. If the instance is shared or used by other projects, nothing stops someone from granting that service account broader roles or `roles/iam.serviceAccountTokenCreator` on a highly privileged service account, regardless of how narrowly you intend the broker to be used.
+
+*   **Use Case**: Internal testing and local development only, when the managed token broker cannot be used and access to the endpoint is restricted.
+*   **How it works**: A backend service running as a GCP Service Account returns access tokens or signed JWTs to the web component. Keep the endpoint private with caller authentication enabled (`utils/token-broker/script/deploy.sh` defaults to `--no-allow-unauthenticated`).
+*   **Implementation**: A sample Cloud Function is available in [utils/token-broker](../utils/token-broker/README.md). Keep any deployment internal and dedicated to a single testing project.
+*   **Configuration**: Set the `token-broker-url` attribute on the `<ces-messenger>` component.
+    ```html
+    <ces-messenger
+      ...
+      token-broker-url="https://your-internal-token-broker-url.run.app"
+    ></ces-messenger>
+    ```
+*   **More Info**: See the [token broker documentation](../utils/token-broker/README.md).

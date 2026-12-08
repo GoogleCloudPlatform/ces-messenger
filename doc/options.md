@@ -33,7 +33,7 @@ You must specify at least one of the following options for authentication to hap
 
 ### `token-broker-url`
 
-If specified, this URL is called with a GET request to obtain a token that will be used to authenticate against the agent. If this parameter is set to `MANAGED`, the default managed token broker will be used. If both `token-broker-url` and `oauth-client-id` are provided, `token-broker-url` will take precedence.
+Set to `MANAGED` to use the built-in Google-managed token broker provided by the product (preferred). Alternatively, specify the URL of a custom token broker endpoint (called with a GET request) for internal testing only; exposing a self-hosted token broker publicly is not recommended. If both `token-broker-url` and `oauth-client-id` are provided, `token-broker-url` takes precedence.
 
 ### `api-uri`
 

@@ -1,6 +1,9 @@
 # CES Messenger Web Component
 
-`ces-messenger` is a customizable web component that allows you to embed a chat widget for Google's Customer Engagement Suite (CES) Next Generation Agents into your website.
+`ces-messenger` is a customizable web component that allows you to embed a chat widget for Google's CX Agent Studio (CXAS) agents into your website.
+
+> [!IMPORTANT]
+> Use the official CX Agent Studio (CXAS) web widget for production deployments. `ces-messenger` is intended for testing and development and should be kept internal. When authenticating with a token broker, use `token-broker-url="MANAGED"` (the built-in product token broker); do not expose the sample self-hosted token broker in `utils/token-broker` publicly. See [doc/authentication.md](doc/authentication.md) for details.
 
 ## Integration
 
@@ -53,7 +56,7 @@ For a comprehensive list of all available options and their default values, see 
 
 | Attribute | Description | Example |
 |---|---|---|
-| `token-broker-url` | A URL to a service that provides an access token for authentication, or `MANAGED`, to use the default token broker. This is an alternative to `oauth-client-id`. | `https://your.token.broker/get-token` |
+| `token-broker-url` | Set to `MANAGED` to use the Google-managed token broker provided by the product (preferred), or provide the URL of a custom token broker (internal testing only; do not expose publicly). Alternative to `oauth-client-id`. | `MANAGED` |
 | `api-uri` | The base URI to be used for requests in the case of text-only mode, or a websocket url to be used as websocket proxy for audio sessions. This can be useful if you need to send requests via a proxy to handle authentication or other network considerations. | `https://your-proxy.example.com/` or `wss://your-proxy.example.com/` | |
 | `oauth-client-id` | The OAuth 2.0 Client ID for authenticating the end-user. | `your-client-id.apps.googleusercontent.com` |
 

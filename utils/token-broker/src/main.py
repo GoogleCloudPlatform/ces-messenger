@@ -1,10 +1,10 @@
 """Google Cloud Function for brokering Service Account access tokens.
 
 This function serves as an HTTP-triggered endpoint to provide OAuth2 access
-tokens generated from a service account's credentials. It is designed to be
-used as a secure backend for client-side applications (like the ces-messenger
-web component) that need to authenticate with Google Cloud APIs without
-exposing credentials.
+tokens (or signed JWTs) generated from a service account's credentials. It is
+a sample intended for internal testing and development with the ces-messenger
+web component. Do not expose it publicly or use it in production; prefer the
+official CXAS web widget and its managed token broker instead.
 
 Key features:
 - Handles CORS (Cross-Origin Resource Sharing) preflight (OPTIONS) and main
